@@ -9,7 +9,7 @@ import { loadPageBySlug, selectContent } from "@/store/contentSlice";
 
 export default function DynamicPage() {
   const params = useParams<{ slug: string }>();
-  const slug = params.slug;
+  const slug = params?.slug;
   const dispatch = useAppDispatch();
   const { currentPage, status, error } = useAppSelector(selectContent);
 
