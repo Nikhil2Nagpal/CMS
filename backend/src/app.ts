@@ -15,7 +15,12 @@ export function createApp() {
   app.use(helmet());
   app.use(
     cors({
-      origin: config.corsOrigins,
+      // ✅ Temporary fix: Direct array mein URLs add kar do
+      origin: [
+        "http://localhost:3000",
+        "https://lumina-frontend-qppr.onrender.com", // ✅ Naya frontend URL
+        ...(Array.isArray(config.corsOrigins) ? config.corsOrigins : [config.corsOrigins]).filter(Boolean)
+      ],
       credentials: true,
     })
   );
