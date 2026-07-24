@@ -58,7 +58,8 @@ function defaultContent(type: BlockType): Record<string, unknown> {
 }
 
 export default function EditPageAdmin() {
-  const { id } = useParams<{ id: string }>();
+  const params = useParams<{ id: string }>();
+const id = params?.id;
   const dispatch = useAppDispatch();
   const router = useRouter();
   const { token } = useAppSelector(selectAuth);
