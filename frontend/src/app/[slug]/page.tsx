@@ -31,10 +31,10 @@ export default function DynamicPage() {
           </div>
         ) : null}
         {currentPage?.slug === slug
-          ? currentPage.blocks.map((block) => (
-              <BlockRenderer key={block.id} block={block} />
-            ))
-          : null}
+  ? currentPage?.blocks?.map((block) => (
+      <BlockRenderer key={block.id} block={block} />
+    ))
+  : null}
       </main>
       <SiteFooter />
     </>
