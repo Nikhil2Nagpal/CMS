@@ -58,8 +58,10 @@ function defaultContent(type: BlockType): Record<string, unknown> {
 }
 
 export default function EditPageAdmin() {
-  const params = useParams<{ id: string }>();
-const id = params?.id;
+  const params = useParams();
+  // ✅ FIX: Explicitly typed as string to resolve TypeScript build error
+  const id = params?.id as string; 
+  
   const dispatch = useAppDispatch();
   const router = useRouter();
   const { token } = useAppSelector(selectAuth);
@@ -105,7 +107,7 @@ const id = params?.id;
 
   async function saveMeta(e: FormEvent) {
     e.preventDefault();
-    if (!token) return;
+    if (!token || !id) return; // ✅ Added !id check for safety
     setError(null);
     try {
       await apiFetch<Page>(`/content/admin/pages/${id}`, {
@@ -125,7 +127,7 @@ const id = params?.id;
   }
 
   async function saveBlock(block: Block) {
-    if (!token) return;
+    if (!token || !id) return; // ✅ Added !id check for safety
     setError(null);
     try {
       await apiFetch(`/content/admin/blocks/${block.id}`, {
@@ -147,7 +149,7 @@ const id = params?.id;
   }
 
   async function addBlock() {
-    if (!token) return;
+    if (!token || !id) return; // ✅ Added !id check for safety
     try {
       await apiFetch(`/content/admin/pages/${id}/blocks`, {
         method: "POST",
@@ -168,7 +170,7 @@ const id = params?.id;
   }
 
   async function removeBlock(blockId: string) {
-    if (!token) return;
+    if (!token || !id) return; // ✅ Added !id check for safety
     if (!window.confirm("Delete this block?")) return;
     await apiFetch(`/content/admin/blocks/${blockId}`, {
       method: "DELETE",
@@ -178,7 +180,7 @@ const id = params?.id;
   }
 
   async function deletePage() {
-    if (!token) return;
+    if (!token || !id) return; // ✅ Added !id check for safety
     if (!window.confirm("Delete this entire page?")) return;
     await apiFetch(`/content/admin/pages/${id}`, { method: "DELETE", token });
     router.push("/admin/pages");
